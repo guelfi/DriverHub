@@ -28,6 +28,7 @@ RUN echo "🏗️ Iniciando build de produção..." && \
 
 # Production stage
 FROM nginx:alpine
+RUN apk upgrade --no-cache
 
 # Copy built application (Vite default is 'dist')
 COPY --from=builder /app/dist /usr/share/nginx/html
