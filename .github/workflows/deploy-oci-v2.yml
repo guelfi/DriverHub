@@ -1,0 +1,85 @@
+name: Deploy OCI v2 (GHCR + ARM64 + Trivy)
+
+on:
+  workflow_run:
+    workflows: ["CI - Build & Validate"]
+    types: [completed]
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirmation_value:
+        description: 'Digite YES para confirmar o deploy na OCI (ignorado em dry_run)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Apenas build ARM64 + Trivy sem publicar nem acessar a OCI'
+        type: boolean
+        required: false
+        default: true
+      rollback_only:
+        description: 'Executar apenas rollback para o digest anterior na OCI'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    uses: guelfi/oci-workflows/.github/workflows/deploy-compose.yml@b333bb1c677322dfd4e28f28015090d03c873794 # v1
+    with:
+      project_name: driverhub
+      platform: linux/arm64
+      require_confirmation: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false && inputs.rollback_only == false }}
+      confirmation_value: ${{ inputs.confirmation_value || '' }}
+      dry_run: ${{ github.event_name == 'pull_request' || (inputs.dry_run || false) }}
+      rollback_only: ${{ github.event_name == 'workflow_dispatch' && inputs.rollback_only || false }}
+      trivy_severity: 'HIGH,CRITICAL'
+      trivy_ignore_unfixed: true
+      environment_name: production
+      smoke_urls_json: '["https://driverhub.guelfi.com.br"]'
+      services_json: >-
+        [
+          {
+            "env_var": "IMAGE_API",
+            "image": "ghcr.io/guelfi/driverhub-api",
+            "context": "src",
+            "dockerfile": "src/DriverHub.API/Dockerfile",
+            "target": "",
+            "build_args": []
+          },
+          {
+            "env_var": "IMAGE_FRONTEND",
+            "image": "ghcr.io/guelfi/driverhub-frontend",
+            "context": "src/DriverHub.FrontendWeb",
+            "dockerfile": "src/DriverHub.FrontendWeb/Dockerfile",
+            "target": "",
+            "build_args": [
+              "VITE_BASE_PATH=/",
+              "VITE_API_URL=/api"
+            ]
+          },
+          {
+            "env_var": "IMAGE_DASHBOARD",
+            "image": "ghcr.io/guelfi/driverhub-dashboard",
+            "context": "src/DriverHub.Dashboard",
+            "dockerfile": "src/DriverHub.Dashboard/Dockerfile",
+            "target": "",
+            "build_args": [
+              "VITE_API_URL=/driverhub-api/api"
+            ]
+          }
+        ]
+    secrets:
+      SSH_HOST: ${{ secrets.OCI_HOST }}
+      SSH_USER: ${{ secrets.OCI_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.OCI_SSH_PRIVATE_KEY }}
+      SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}

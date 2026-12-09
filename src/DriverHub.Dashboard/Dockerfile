@@ -25,6 +25,7 @@ RUN npm run build
 
 # Production stage
 FROM nginx:alpine
+RUN apk upgrade --no-cache
 
 # Copy built application
 COPY --from=builder /app/dist /usr/share/nginx/html

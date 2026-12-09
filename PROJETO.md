@@ -48,7 +48,7 @@ cd /mnt/c/Users/SP-MGUELFI/Projetos
 
 ## 🔗 LINKS
 
-- API: http://129.153.86.168/driverhub-api/swagger
-- Frontend: http://129.153.86.168/driverhub/
-- Admin: http://129.153.86.168/driverhub-admin/
+- API: http://<OCI_HOST>/driverhub-api/swagger
+- Frontend: http://<OCI_HOST>/driverhub/
+- Admin: http://<OCI_HOST>/driverhub-admin/
 - Docs Central: /Projetos/PROMPT_MESTRE.md
