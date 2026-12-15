@@ -1,0 +1,11 @@
+# Excecoes Trivy — weekly CVE scan + gate de deploy.
+# CVEs sem correcao publicada no Debian 12 (status fix_deferred/affected/will_not_fix
+# no scan 49456111442 de 2026-12-15). Sao pacotes do SO do runtime image; o app nao
+# invoca esses binarios/bibliotecas em caminho exploravel remotamente.
+# Revisar a cada bump de base ou em 2026-01-14.
+CVE-2023-45853
+CVE-2025-69720
+CVE-2026-16742
+CVE-2026-41992
+CVE-2026-54369
+CVE-2026-9538
