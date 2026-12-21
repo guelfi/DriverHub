@@ -18,3 +18,9 @@ CVE-2026-9538
 CVE-2026-38754    # DoS heap overflow (fix: r33)
 CVE-2026-124747   # heap overflow no wget FTP resume (fix: r35)
 CVE-2026-150246   # login/shadow-utils LPE via AccountsService — fix deb12u1 ainda nao instalavel via apt em arm64 (17/12/2026)
+
+# CVE novo do scan semanal 50850634830 (21/12/2026), imagem api, Debian 12.
+# dpkg 1.21.23, HIGH, status fix_deferred, sem versao corrigida publicada.
+# Pacote do SO da imagem de runtime; o app nao invoca o dpkg.
+# Revisar a cada bump de base ou em 2026-01-14.
+CVE-2026-91094
