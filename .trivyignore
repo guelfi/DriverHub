@@ -20,3 +20,11 @@ CVE-2026-150246   # login/shadow-utils LPE via AccountsService — fix deb12u1 a
 # Pacote do SO da imagem de runtime; o app nao invoca o dpkg.
 # Revisar a cada bump de base ou em 2026-01-14.
 CVE-2026-91094
+
+# CVE novo do scan semanal 52350360101 (28/12/2026), imagem api, Debian 12.
+# glibc 2.36-9+deb12u15, HIGH, status affected. O tracker do Debian marca
+# bookworm e bookworm-security como vulneraveis; a correcao publicada esta
+# so em forky/sid. Sem pacote instalavel no bookworm.
+# Pacote do SO da imagem de runtime.
+# Revisar a cada bump de base ou em 2026-01-27.
+CVE-2026-146838
