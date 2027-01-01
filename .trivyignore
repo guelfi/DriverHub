@@ -1,6 +1,9 @@
 # Excecoes Trivy revisadas em 2027-01-01.
 # - weekly-cve-scan.yml alinhado a trivy_ignore_unfixed: true (paridade com deploy-oci-v2.yml).
-# - CVEs Debian 12 sem correcao publicada (fix_deferred/affected/will_not_fix) deixam de
-#   precisar de entrada manual aqui.
-# - CVE-2026-150246 (login/shadow-utils, deb12u1) e excecoes antigas de busybox removidos
-#   para validacao limpa contra o Trivy atual.
+# - 8 CVEs Debian 12 sem correcao publicada (fix_deferred/affected/will_not_fix) e excecoes
+#   antigas de busybox removidos em 2027-01-01.
+# - Validado com rebuild limpo (cache IMAGE_API purgado, run 53157709204 em 2027-01-01):
+#   login/passwd em debian 12.15 arm64 permanecem em 1:4.13+dfsg1-1+deb12u2 apos
+#   apt-get upgrade -y; Trivy reporta fixed=1:4.13.1+dfsg1-0+deb12u1 (nao instalavel via apt).
+#   Revisar em 2027-02-01 ou a cada bump de base.
+CVE-2026-150246
