@@ -1,30 +1,6 @@
-# Excecoes Trivy — weekly CVE scan + gate de deploy.
-# CVEs sem correcao publicada no Debian 12 (status fix_deferred/affected/will_not_fix
-# no scan 49456111442 de 2026-12-15). Sao pacotes do SO do runtime image; o app nao
-# invoca esses binarios/bibliotecas em caminho exploravel remotamente.
-# Revisar a cada bump de base ou em 2026-01-14.
-CVE-2023-45853
-CVE-2025-69720
-CVE-2026-16742
-CVE-2026-41992
-CVE-2026-54369
-CVE-2026-9538
-
-# Busybox: excecoes CVE-2026-38754 e CVE-2026-124747 removidas em 21/12/2026.
-# Alpine 3.24 aarch64 publica busybox 1.37.0-r35 e o 3.23 publica 1.37.0-r34.
-# APK_REFRESH forca o apk upgrade a sair do cache do GitHub Actions.
-CVE-2026-150246   # login/shadow-utils LPE via AccountsService — fix deb12u1 ainda nao instalavel via apt em arm64 (17/12/2026)
-
-# CVE novo do scan semanal 50850634830 (21/12/2026), imagem api, Debian 12.
-# dpkg 1.21.23, HIGH, status fix_deferred, sem versao corrigida publicada.
-# Pacote do SO da imagem de runtime; o app nao invoca o dpkg.
-# Revisar a cada bump de base ou em 2026-01-14.
-CVE-2026-91094
-
-# CVE novo do scan semanal 52350360101 (28/12/2026), imagem api, Debian 12.
-# glibc 2.36-9+deb12u15, HIGH, status affected. O tracker do Debian marca
-# bookworm e bookworm-security como vulneraveis; a correcao publicada esta
-# so em forky/sid. Sem pacote instalavel no bookworm.
-# Pacote do SO da imagem de runtime.
-# Revisar a cada bump de base ou em 2026-01-27.
-CVE-2026-146838
+# Excecoes Trivy revisadas em 2027-01-01.
+# - weekly-cve-scan.yml alinhado a trivy_ignore_unfixed: true (paridade com deploy-oci-v2.yml).
+# - CVEs Debian 12 sem correcao publicada (fix_deferred/affected/will_not_fix) deixam de
+#   precisar de entrada manual aqui.
+# - CVE-2026-150246 (login/shadow-utils, deb12u1) e excecoes antigas de busybox removidos
+#   para validacao limpa contra o Trivy atual.
